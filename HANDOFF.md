@@ -294,3 +294,8 @@ Read this first in any new chat about the store TV or the intro.
 - Trailers back on (relay state tron:true, TV acked, was already playing a trailer). Blocks give at most one trailer every other block (BLOCKS[0] only) plus a 10 min bench per clip.
 - Stick was still on 1203-1130sd at 11:24; self-updates to 1150sd between scenes within ~10 min.
 - STILL OPEN: the 6:43am task prompt must change STEP 4/5 to write that page (new prompt saved in daily-task-prompt-dec3.txt). Updating the task was blocked by the permission check; needs Reilly's yes. Until then the TV keeps today's data; tomorrow's refresh lands in the artifact only.
+
+## Thu Dec 3, 1:10pm: daily task updated
+- Reilly: "update the TV task". 6:43am task trig_01LGyWRqeXoRvHaXFLcbVVZC now runs daily-task-prompt-dec3.txt (writes page tv-data-r7k2m9, no GitHub). Next run Fri Dec 4 6:43am Toronto.
+- Firing a test run now was blocked by the permission check, so the first real proof is tomorrow morning.
+- 1:09pm ping: stick on 1203-1150sd, 60fps, tron true, 0 skips, 0 stalls, no errors.
