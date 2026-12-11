@@ -299,3 +299,9 @@ Read this first in any new chat about the store TV or the intro.
 - Reilly: "update the TV task". 6:43am task trig_01LGyWRqeXoRvHaXFLcbVVZC now runs daily-task-prompt-dec3.txt (writes page tv-data-r7k2m9, no GitHub). Next run Fri Dec 4 6:43am Toronto.
 - Firing a test run now was blocked by the permission check, so the first real proof is tomorrow morning.
 - 1:09pm ping: stick on 1203-1150sd, 60fps, tron true, 0 skips, 0 stalls, no errors.
+
+## Fri Dec 11, 4:25pm: build 1211-1625c, CaptCan Cash numbers refreshed
+- Reilly: the TV has out of date screens, "captcan cash for example just way out of touch". Cause: the Cash screen's numbers were typed in once (Nov 9 to 15) and the daily task never wrote market.cash, so it sat frozen four weeks. The DESIGN is what he asked for on Dec 3 (giveaway scale: big counter, comics they didn't pay for, YOURS WITH POINTS wall). Do not strip it into a rules card (a Dec 11 rewrite did that and was thrown out).
+- Fallback numbers in S.cash() now Nov 30 to Dec 6: wk 6300, n 372, ppl 267. Method: Klaviyo metric "Points Redeemed" VhfKRY (Smile), Mon 00:00 to Mon 00:00 Toronto; wk = sum of the $ amount in event_properties.reward_fulfillment.name, n = events, ppl = unique profiles. These are points turned into reward codes, not checked against codes used at checkout.
+- The screen reads MARKET.cash first, so the daily task should write market.cash {wk,n,ppl,asof} into the TV data page each Monday (prompt change pending).
+- Still stale by design of the daily task: "run" keeps the Nov 27 upload because the Dec 4 upload (45 slabs) had no 8-issue run; hot10 only changes when CBSI posts a newer week.
