@@ -1045,10 +1045,10 @@ body.weak .vx .vx-f img{-webkit-box-reflect:none}
 .door .foc b{font-family:var(--head);font-weight:900;font-size:46px;text-transform:uppercase}
 .door .foc span{font-size:30px;font-weight:500}
 .cal{padding:70px 130px 0}
-.cal header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px}
+.cal header{display:flex;justify-content:space-between;align-items:flex-end;margin:20px 0 50px}
 .cal h1{font-size:120px}
 .cal .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.cal .t{background:var(--panel);border-top:8px solid #3A3A40;padding:20px 22px;height:270px;display:flex;flex-direction:column;gap:6px;position:relative}
+.cal .t{background:var(--panel);border-top:8px solid #3A3A40;padding:20px 22px;height:300px;display:flex;flex-direction:column;gap:6px;position:relative}
 .cal .t i{font-style:normal;font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .cal .t b{font-family:var(--head);font-weight:900;font-size:86px;line-height:1;color:#fff}
 .cal .t span{font-size:25px;font-weight:600;line-height:1.2;color:#ddd}
@@ -4309,7 +4309,7 @@ function remoteUI(){
 
 if(ISCAST){try{const sc=document.createElement("script");sc.src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js";sc.onload=()=>{try{const o=new cast.framework.CastReceiverOptions();o.disableIdleTimeout=true;o.statusText="CaptCan TV";cast.framework.CastReceiverContext.getInstance().start(o);}catch(x){}};document.head.appendChild(sc);}catch(x){}GEST=true;}
 if(IS_REMOTE){remoteUI();}else{warm();
-(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))]):Promise.resolve()).then(()=>{buildTicker();const SH=(location.search.match(/[?&]shot=([\w-]+)/)||[])[1];if(SH)setTimeout(()=>pushScreen(SH,null,3600),7000);else next();});
+(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))]):Promise.resolve()).then(()=>{buildTicker();const SH=(location.search.match(/[?&]shot=([\w,-]+)/)||[])[1];if(SH){const L=SH.split(",");let k=0;const f=()=>{pushScreen(L[k%L.length],null,3600);k++;};setTimeout(()=>{f();if(L.length>1)setInterval(f,15000);},7000);}else next();});
 if(!ART){loadSD().then(loadLive);setInterval(loadLive,5*60*1000);loadSD().then(loadNW).then(loadLists);setInterval(()=>loadSD().then(loadNW).then(loadLists),15*60*1000);loadBF();setInterval(loadBF,15*60*1000);setInterval(buildTicker,30*60*1000);listen();restore()}}
 /* Claude-link mode: live copies of the store feed, market data and image map come from the shared store, refreshed every morning */
 if(ART)(async()=>{try{if(!window.claude)return;const db=await claude.use("db");if(!db)return;
