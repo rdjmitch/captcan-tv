@@ -1040,7 +1040,7 @@ body.weak .vx .vx-f img{-webkit-box-reflect:none}
 /* 12 Days, Dec 14 */
 .door .ends{margin:-8px 0 0;font-family:var(--head);font-weight:900;font-size:40px;text-transform:uppercase;color:var(--gold)}
 .door .txt{font-size:34px;line-height:1.3;color:#ddd;margin:0;max-width:26ch}
-.door h1{font-size:104px}
+.door{grid-template-columns:minmax(0,1fr) 1040px;gap:56px;padding:0 100px 0 130px}.door.mon{padding-bottom:120px}.door .copy{gap:24px}.door h1{font-size:98px}.door .count b{font-size:80px}.door .count div{width:150px}
 .door .foc{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:#fff;display:flex;align-items:baseline;gap:36px;padding:22px 130px}
 .door .foc b{font-family:var(--head);font-weight:900;font-size:46px;text-transform:uppercase}
 .door .foc span{font-size:30px;font-weight:500}
@@ -3441,7 +3441,7 @@ const D12={OK:[1,2],L:[["25% off <em>2025 new releases</em>","25% off 2025 new r
     if(a.length<3)a=a.concat(pick("hot","soon","new"));return a.slice(nx("d12c"+n,Math.max(1,Math.min(3,a.length-2))),99).slice(0,3);},
   tick(){const T=this.today();if(!T)return [];if(T.early)return ["12 Days of CaptCan: door "+(T.n+1)+" opens at 8 AM"];const o=[];
     if(this.ok(T.n))o.push("12 Days of CaptCan, door "+T.n+": "+this.short(T.n)+", today until 11:59 PM");else o.push("12 Days of CaptCan: door "+T.n+" is open, ask at the counter");
-    if(T.dow===1&&T.h<20)o.push("Pre-sales still close at 8 PM tonight");o.push("A new 12 Days door opens every morning at 8 AM until Christmas Eve");return o;}};
+    o.push("A new 12 Days door opens every morning at 8 AM until Christmas Eve");return o;}};
 const utm=(u,c)=>u+(u.includes("?")?"&":"?")+`utm_source=store_tv&utm_medium=qr&utm_campaign=${c}`;
 const link=(p,c)=>utm(p&&p.handle?`${SITE}/products/${p.handle}`:`${SITE}/search?q=${encodeURIComponent(splitT(p.title)[0])}`,c);
 const QRC=new Map();
@@ -3605,9 +3605,9 @@ const S={
   /* 12 Days of CaptCan, Dec 13 to 24 (Toronto). A door's deal shows only once Reilly has said yes to it (D12.OK); otherwise its theme shows with no percent or dollar figure. */
   door(){const T=D12.today();if(!T)return null;if(T.early)return S.cal();const ok=D12.ok(T.n),dl=D12.at(T.y,T.m,T.d,23,59,59),mon=T.dow===1&&T.h<20;
     const cv=D12.covers(T.n);if(cv.length<3)return null;
-    const el=$(`<section class="scene presale door"><div class="copy"><p class="eye in">12 Days of CaptCan · Door ${T.n} of 12</p><h1 class="H in d1">${ok?D12.head(T.n):D12.theme(T.n)}</h1><p class="txt in d2">${ok?D12.sub(T.n):"Today's door is open. Ask at the counter or scan to see it."}</p>${ok?`<div class="count in d2"><div><b data-k="h"></b><s>Hrs</s></div><div><b data-k="m"></b><s>Min</s></div><div><b data-k="s"></b><s>Sec</s></div></div><p class="ends in d3">Ends tonight at 11:59 PM</p>`:""}<div class="in d3">${chip(utm(SITE,"door"+T.n),"Scan to shop","Today's door")}</div></div><div class="covers">${cv.map(u=>`<img src="${img(u,600)}" alt="">`).join("")}</div>${mon?`<div class="foc in d4"><b>Pre-sales still close at 8 PM tonight</b><span>The 12 Days deal runs until 11:59 PM</span></div>`:""}</section>`);
+    const el=$(`<section class="scene presale door${mon?" mon":""}"><div class="copy"><p class="eye in">12 Days of CaptCan · Door ${T.n} of 12</p><h1 class="H in d1">${ok?D12.head(T.n):D12.theme(T.n)}</h1><p class="txt in d2">${ok?D12.sub(T.n):"Today's door is open. Ask at the counter or scan to see it."}</p>${ok?`<div class="count in d2"><div><b data-k="h"></b><s>Hrs</s></div><div><b data-k="m"></b><s>Min</s></div><div><b data-k="s"></b><s>Sec</s></div></div><p class="ends in d3">Ends tonight at 11:59 PM</p>`:""}<div class="in d3">${chip(utm(SITE,"door"+T.n),"Scan to shop","Today's door")}</div></div><div class="covers">${cv.map(u=>`<img src="${img(u,600)}" alt="">`).join("")}</div>${mon?`<div class="foc in d4"><b>Pre-sales still close at 8 PM tonight</b><span>The 12 Days deal runs until 11:59 PM</span></div>`:""}</section>`);
     const tick=()=>{const s=Math.max(0,(dl-now())/1000|0),v={h:s/3600|0,m:s%3600/60|0,s:s%60};el.querySelectorAll("b[data-k]").forEach(b=>b.textContent=String(v[b.dataset.k]).padStart(2,"0"));};
-    tick();const iv=setInterval(tick,1000);el._cleanup=()=>clearInterval(iv);return {id:"door",el,dur:14};},
+    el.querySelectorAll(".covers img").forEach(i=>{const w=()=>{if(i.naturalWidth>i.naturalHeight*.9)i.style.objectPosition="right center";};i.complete?w():i.addEventListener("load",w);});tick();const iv=setInterval(tick,1000);el._cleanup=()=>clearInterval(iv);return {id:"door",el,dur:14};},
   cal(){const T=D12.today();if(!T)return null;
     const tiles=D12.L.map((x,i)=>{const n=i+1,st=n<T.n?"past":n===T.n?"now":"next",dm=n===6;
       return `<div class="t ${st}${dm?" dm":""} in" style="animation-delay:${.1+i*.04}s"><i>Dec ${12+n}</i><b>${n}</b><span>${st==="past"?"Closed":st==="now"?esc(D12.ok(n)?D12.short(n):D12.theme(n)):dm?"Doomsday":esc(D12.theme(n))}</span><s>${st==="past"?"":st==="now"?"Open now":"Opens 8 AM"}</s></div>`;}).join("");
