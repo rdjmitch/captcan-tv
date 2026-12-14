@@ -3854,7 +3854,7 @@ function spotScene(s){const C=SPOTC[String(s.q).toLowerCase().trim()]||{},L=C.L|
   const cov=(p,cls)=>`<figure class="vx-c ${cls}"><div class="vx-f"><img src="${img(p.img,cls==="hero"?800:500)}" alt=""></div><figcaption><b>${esc(splitT(p.name)[0])}</b><em>${money(p.price)}</em></figcaption></figure>`;
   return {id:"spotx",dur:14,el:$(`<section class="scene vx">
    <div class="vx-light"></div><div class="vx-shelf"></div>
-   <div class="vx-copy"><p class="vx-eye in">${esc(s.eye||"Spotlight")}</p><h1 class="vx-title in d1" style="font-size:${fs}px">${esc(name)}</h1><i class="vx-rule in d1"></i>${s.tag?`<p class="vx-tag in d2">${esc(s.tag)}</p>`:""}
+   <div class="vx-copy"><p class="vx-eye in"${s.c?` style="color:${s.c}"`:""}>${esc(s.eye||"Spotlight")}</p><h1 class="vx-title in d1" style="font-size:${fs}px">${esc(name)}</h1><i class="vx-rule in d1"${s.c?` style="background:${s.c}"`:""}></i>${s.tag?`<p class="vx-tag in d2">${esc(s.tag)}</p>`:""}
     <div class="vx-stats in d3"><div><b>${(C.n||L.length).toLocaleString()}${C.more?"+":""}</b><span>in stock now</span></div>${money(C.lo||hero.price)?`<div><b>${money(C.lo||hero.price)}</b><span>starting at</span></div>`:""}<div class="vx-qr"><img src="${qrURL(utm(SITE+(C.coll?"/collections/"+C.coll:"/search?q="+encodeURIComponent(s.q)),"spotlight"))}" alt=""><span>Scan for every<br>${esc(name)} book<br>we have</span></div></div><p class="vx-feat in d3">On the site, tap the heart on any book and we email you the second it lands back in stock.</p></div>
    <div class="vx-row">${cov(P[1],"side l")}${cov(hero,"hero")}${cov(P[2],"side r")}</div>
   </section>`)};}

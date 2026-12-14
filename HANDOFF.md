@@ -305,3 +305,12 @@ Read this first in any new chat about the store TV or the intro.
 - Fallback numbers in S.cash() now Nov 30 to Dec 6: wk 6300, n 372, ppl 267. Method: Klaviyo metric "Points Redeemed" VhfKRY (Smile), Mon 00:00 to Mon 00:00 Toronto; wk = sum of the $ amount in event_properties.reward_fulfillment.name, n = events, ppl = unique profiles. These are points turned into reward codes, not checked against codes used at checkout.
 - The screen reads MARKET.cash first, so the daily task should write market.cash {wk,n,ppl,asof} into the TV data page each Monday (prompt change pending).
 - Still stale by design of the daily task: "run" keeps the Nov 27 upload because the Dec 4 upload (45 slabs) had no 8-issue run; hot10 only changes when CBSI posts a newer week.
+
+## Mon Dec 14, 12:50pm: build 1214-12dy, storefront channel: 12 Days, Doomsday, no money
+- Reilly (via the main chat): the storefront TV is the customer channel and should run 12 Days and sell CaptCan's features, with Doomsday Dec 18 in green. Coordinator rule: no money on the storefront at all (no sales, prices or order totals). Live order counts belong only on One's staff screen (/store-tv/), never here.
+- No money: `money()` returns "" unless IS_REMOTE (staff remote only); empty price boxes hide by CSS; `buildNext` skips any scene whose text holds a $ figure. "Just sold" scene and the Market/Just sold ticker lines are gone. "Hot here" ticker lines show titles only.
+- New scenes: `S.door` (today's 12 Days door: deal, countdown to 11:59 PM Toronto, QR, 3 covers; Mondays before 8 PM a red strip says pre-sales still close at 8 PM), `S.cal` (12-door calendar, today red, Door 6 green "Doomsday"), `S.doomcd` (Doomsday countdown to Dec 18, green). While `D12.on()` (Dec 13 to 24) the first ident slot of every block is the door (calendar before 8 AM) and the first product slot alternates doomcd/cal.
+- `D12.OK` = doors whose deal may show (now [1,2]). A door not in OK shows its theme only, no % or $. Add a door's number when Reilly approves its deal (or set market.doorsOk on the TV data page).
+- Consignment screen: CGC slabs only, no fees, no portal, proof points (545,000+ orders, 37,000+ ratings, Grail of 2026). Pressing screen: no grade-bump promise. Cash screen: collectors count, no $ total. Doom spotlight eye and rule in green.
+- `?shot=a,b,c` on the page URL cycles those PUSH screens 15 s each, for checking slides. preview.html is a copy of index.html for the same purpose.
+- All times use Toronto wall clock (D12.tor), so countdowns are right in any device time zone.
