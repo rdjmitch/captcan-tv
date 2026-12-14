@@ -312,5 +312,6 @@ Read this first in any new chat about the store TV or the intro.
 - New scenes: `S.door` (today's 12 Days door: deal, countdown to 11:59 PM Toronto, QR, 3 covers; Mondays before 8 PM a red strip says pre-sales still close at 8 PM), `S.cal` (12-door calendar, today red, Door 6 green "Doomsday"), `S.doomcd` (Doomsday countdown to Dec 18, green). While `D12.on()` (Dec 13 to 24) the first ident slot of every block is the door (calendar before 8 AM) and the first product slot alternates doomcd/cal.
 - `D12.OK` = doors whose deal may show (now [1,2]). A door not in OK shows its theme only, no % or $. Add a door's number when Reilly approves its deal (or set market.doorsOk on the TV data page).
 - Consignment screen: CGC slabs only, no fees, no portal, proof points (545,000+ orders, 37,000+ ratings, Grail of 2026). Pressing screen: no grade-bump promise. Cash screen: collectors count, no $ total. Doom spotlight eye and rule in green.
+- 12dy3: "already pre-ordered" count removed from Coming soon (an order count); Monday 8 PM pre-sale countdown now uses Toronto time.
 - `?shot=a,b,c` on the page URL cycles those PUSH screens 15 s each, for checking slides. preview.html is a copy of index.html for the same purpose.
 - All times use Toronto wall clock (D12.tor), so countdowns are right in any device time zone.
