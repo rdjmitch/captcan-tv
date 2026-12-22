@@ -315,3 +315,11 @@ Read this first in any new chat about the store TV or the intro.
 - 12dy3: "already pre-ordered" count removed from Coming soon (an order count); Monday 8 PM pre-sale countdown now uses Toronto time.
 - `?shot=a,b,c` on the page URL cycles those PUSH screens 15 s each, for checking slides. preview.html is a copy of index.html for the same purpose.
 - All times use Toronto wall clock (D12.tor), so countdowns are right in any device time zone.
+
+## Mon Dec 21 night: build 1222-fowler1, Tom Fowler signing Tue Dec 22
+- Reilly (via card from the main chat): Tom Fowler signs in store Tue Dec 22 from 10 AM Toronto, no end time. Two CaptCan x Nefarious exclusives, 1,000 each: trade dress (dec16-26-0009, $29.99) and virgin foil (dec16-26-0010, $39.99).
+- `S.fowl` (in index.html, not the TV data page): headline, both covers uncropped with name and price. `FOWL.on()` is true only on Dec 22 Toronto time, so the screen and the ticker line ("Meet Tom Fowler: signing here today from 10 AM") drop out by themselves on Dec 23.
+- On Dec 22 every ident slot alternates signing, door (signing first, so it leads the loop). Product slots unchanged (calendar first).
+- Prices on this screen are an exception to the Dec 14 no-money rule, on Reilly's word: scenes return `okCash:true` to get past the $ filter in buildNext. The door uses `okCash` for approved doors only.
+- Door 10 approved: `D12.OK` now [1,2,10], text "20% off CGC slabs / On CGC slabs priced $90 and under. Today only." Its covers are live CGC slabs at $90 and under (`loadSlab90`, FEED.slab90), not general hot books.
+- `?shot=fowl` previews the screen.
